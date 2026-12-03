@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whiskey Advent Calendar · Studiographic</title>
+<meta name="description" content="A private advent calendar for a group of friends who each bring one bottle and open one door a night in December. Designed and built by Studiographic.">
+<meta name="theme-color" content="#1f3d30">
+<meta property="og:title" content="Whiskey Advent Calendar">
+<meta property="og:description" content="Twenty-four friends, twenty-four bottles, one door a night.">
+<meta property="og:image" content="https://studiographic.ca/wac/media/og.jpg">
+<meta property="og:url" content="https://studiographic.ca/wac/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://studiographic.ca/wac/">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="door.js" defer></script>
+<!-- Google Analytics (one property for studiographic.ca and its subdomains) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8T5HVX3NTQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8T5HVX3NTQ');
+</script>
+</head>
+<body>
+<header class="hero">
+  <nav class="top" aria-label="Site"><a href="../"><img src="../logo.svg" width="622" height="90" alt="Studiographic"></a></nav>
+
+  <div class="hero-copy">
+    <h1>Whiskey Advent Calendar</h1>
+    <p>Twenty-four friends bring a bottle each. Every night in December, until the 24th, they all open the same door.</p>
+  </div>
+
+  <div class="night" data-state="sealed">
+    <div class="peek">
+      <picture><source media="(max-width: 760px)" srcset="media/hero-mobile-calendar.webp" width="600" height="1298"><img src="media/hero-desktop-calendar.webp" width="1600" height="1050" alt="The app’s calendar for December, with sixteen nights opened"></picture>
+      <picture><source media="(max-width: 760px)" srcset="media/hero-mobile-calendar-opened.webp" width="600" height="1298"><img class="peek-open" src="media/hero-desktop-calendar-opened.webp" width="1600" height="1050" alt=""></picture>
+    </div>
+    <div class="door">
+      <b aria-hidden="true">17</b>
+      <img class="door-photo" src="media/springbank.webp" width="783" height="1000" alt="Springbank 15, a dark bottle with a green-edged label beside its box, against pink" hidden>
+      <button class="seal" type="button" aria-label="Open night 17" aria-describedby="hint">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="seal-track" cx="32" cy="32" r="30"/><circle class="seal-fill" cx="32" cy="32" r="30" pathLength="1"/></svg>
+        <span aria-hidden="true">W</span>
+      </button>
+    </div>
+    <div class="night-text" aria-live="polite">
+      <div class="when-sealed">
+        <p class="night-title">Night 17 is ready</p>
+        <p id="hint">Press and hold the seal to open it.</p>
+      </div>
+      <div class="when-open" hidden>
+        <p class="night-title">Springbank 15</p>
+        <p>Campbeltown, Scotland. Gord brought it. <button class="again" type="button">Seal it again</button></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="about" aria-label="About the project">
+    <p class="statement">Everyone buys one bottle and splits it into minis, so each person goes home with twenty-four different pours. The app keeps the order secret, opens one a night, and gives the group somewhere to argue about it.</p>
+    <dl class="facts">
+      <div><dt>Made for</dt><dd>A group of friends who have done this since 2016</dd></div>
+      <div><dt>Work</dt><dd>Design and development</dd></div>
+      <div><dt>Runs on</dt><dd>Any browser, and installs on a phone</dd></div>
+      <div><dt>Built with</dt><dd>React, Hono and SQLite, behind Cloudflare</dd></div>
+      <div><dt>Status</dt><dd>In private use. A public version is on the way.</dd></div>
+    </dl>
+  </section>
+
+  <section class="month" aria-labelledby="month-title">
+    <div class="month-head">
+      <h2 id="month-title">It’s just December, with bottles in it</h2>
+      <p>The calendar is the real month. Nights you’ve opened show what was inside, tonight is the one green square, and everything ahead is only a number.</p>
+    </div>
+    <div class="month-stage">
+      <img class="screen" src="media/desktop-calendar.webp" srcset="media/desktop-calendar-sm.webp 1100w, media/desktop-calendar.webp 2000w" sizes="(max-width: 760px) 92vw, 78vw" width="2000" height="1313" alt="The calendar on a laptop: sixteen opened nights showing bottle photos, night 17 in solid green, and a button reading Open tonight’s door" loading="lazy">
+      <img class="phone" src="media/mobile-dark-calendar.webp" width="760" height="1645" alt="The same calendar on a phone in dark mode" loading="lazy">
+    </div>
+  </section>
+
+  <section class="look" aria-labelledby="look-title">
+    <div class="look-copy">
+      <h2 id="look-title">No barrels, no gold, no parchment</h2>
+      <p>Whiskey design comes with a costume. An early version of this one was dressed as a distillery ledger, and it wore out fast. The app now takes after a good bottle shop: plain ground, big photos, a serif for the names. Dark mode is for people checking in from the couch.</p>
+    </div>
+    <div class="look-pair">
+      <div class="look-light"><picture><source media="(max-width: 760px)" srcset="media/mobile-night.webp" width="760" height="1645"><img src="media/desktop-night.webp" srcset="media/desktop-night-sm.webp 1100w, media/desktop-night.webp 2000w" sizes="(max-width: 760px) 120vw, 66vw" width="2000" height="1313" alt="A night’s page in light mode: a large photo of Springbank 15 beside its name, who brought it, and its age, strength and price" loading="lazy"></picture></div>
+      <div class="look-dark"><picture><source media="(max-width: 760px)" srcset="media/mobile-dark-night.webp" width="760" height="1645"><img src="media/desktop-dark-night.webp" srcset="media/desktop-dark-night-sm.webp 1100w, media/desktop-dark-night.webp 2000w" sizes="(max-width: 760px) 120vw, 66vw" width="2000" height="1313" alt="The same page in dark mode, near-black with the photo carrying the colour" loading="lazy"></picture></div>
+    </div>
+  </section>
+
+  <section class="verdict" aria-labelledby="verdict-title">
+    <div class="verdict-copy">
+      <h2 id="verdict-title">Score it before you see the scores</h2>
+      <p>The group’s verdict stays shut until you’ve put in your own number. Nobody gets talked into a nine, and nobody gets talked out of one.</p>
+    </div>
+    <ol class="phones">
+      <li><img class="phone" src="media/mobile-unrated.webp" width="760" height="1645" alt="The tasting form with nothing filled in, and the group’s verdict hidden" loading="lazy"><p>Before you rate, the verdict is hidden.</p></li>
+      <li><img class="phone" src="media/mobile-rated.webp" width="760" height="1645" alt="A rating of nine, a tasting note, and the group’s average of 8.7 from fourteen ratings" loading="lazy"><p>Tap a number and everyone else’s appear.</p></li>
+      <li><img class="phone" src="media/mobile-comments.webp" width="760" height="1645" alt="Comments from Gord, Mei and Dave about the night’s bottle" loading="lazy"><p>Then the talking starts.</p></li>
+    </ol>
+  </section>
+
+  <section class="secret" aria-labelledby="secret-title">
+    <div class="secret-copy">
+      <h2 id="secret-title">There’s nothing to peek at</h2>
+      <p>A closed door isn’t hiding the bottle. The server doesn’t send its name or photo until you’ve opened that door yourself, so there’s nothing to dig up in the browser’s developer tools.</p>
+      <p>Organizers usually play too. Their screen says who brought each bottle and leaves out what it is, unless they ask for spoilers.</p>
+    </div>
+    <div class="secret-shot"><img class="screen" src="media/desktop-admin.webp" srcset="media/desktop-admin-sm.webp 1100w, media/desktop-admin.webp 2000w" sizes="(max-width: 760px) 140vw, 80vw" width="2000" height="1313" alt="The organizer’s calendar, where each night reads Bottle from Andre, Bottle from Sam, with no bottle names" loading="lazy"></div>
+  </section>
+
+  <section class="after" aria-label="After the 24th">
+    <article class="settle">
+      <img class="screen" src="media/desktop-settle.webp" srcset="media/desktop-settle-sm.webp 1100w, media/desktop-settle.webp 2000w" sizes="(max-width: 760px) 92vw, 58vw" width="2000" height="1313" alt="Settle Up: total spent, the fair share, what you’re owed, and a list of who pays whom" loading="lazy">
+      <h2>The math, done politely</h2>
+      <p>One person brings a $40 bourbon and another brings a $200 single malt. Settle Up finds the fair share and lists who pays whom, in whole dollars, so nobody has to send anybody 39 cents.</p>
+    </article>
+    <article class="archive">
+      <img class="phone" src="media/mobile-archive.webp" width="760" height="1645" alt="The archive on a phone: opened bottles with photos, who brought them, and the group’s average score" loading="lazy">
+      <h2>Every bottle, kept</h2>
+      <p>Each December joins a searchable archive. Older years import from a spreadsheet, so the record can go back to the beginning.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="close-main">
+    <h2>Soon, for your friends too</h2>
+    <p>The public version will let anyone start a group, send out an invite link, and run a December of their own.</p>
+    <a class="btn" href="mailto:hello@studiographic.ca?subject=Whiskey%20Advent%20Calendar">Ask to hear when it’s ready</a>
+  </div>
+  <div class="close-foot">
+    <p>Designed and built by <a href="../">Studiographic</a>. The people, ratings and comments in these screens are made up.</p>
+    <details>
+      <summary>Photo credits</summary>
+      <p>Bottle photos are from Wikimedia Commons, resized and cropped.</p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=76232950">Aberlour A'bunadh Batch 59</a>, Paweł Mazurek KRK, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=33700313">A 50ml bottle of Amrut Fusion single malt whisky</a>, Matt Wunderle, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=19288528">Ardbeg Ten</a>, Christoph Müller, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 de</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=130978533">Balvenie 14</a>, Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=85709739">Blantons 100101</a>, DixieLiquor, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=28939301">Bruichladdich Islay Barley 2007 Single Malt Scotch Whisky</a>, Bruichladdich Distillery, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=82242945">Four Roses Bourbon</a>, King4120, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=54932879">Green Spot and Yellow Spot Irish Whiskey</a>, Matt Wunderle, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=127092675">Hakushu limited</a>, Keeezawa, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=39198771">Kavalan single malt whiskey</a>, othree, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=148933051">Lagavulin Single Malt Scotch Whisky Aged 16 Years</a>, Amitbalani, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=52776251">Nikka Whisky From The Barrel 50cl Bottle</a>, Hispania, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=4063482">Oban Single malt Whisky 14 years old</a>, P. Brundel, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=15400459">Redbreast12</a>, Tasma3197, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=2420333">Springbank aged15y</a>, Peter Currie, Springbank Distillery, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=33155121">Talisker 10 gruen voll</a>, Benutzer:Urs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=47811531">Wild Turkey Rare Breed</a>, Craiglduncan at English Wikipedia, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+</body>
+</html>
